@@ -128,7 +128,7 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0a66c2"/><text x="24" y="34" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="24" fontWeight="bold" fill="#fff">in</text></svg>
               </a>
-              <ThemeToggle />
+              <a href="https://github.com/nitinsaini0008" target="_blank" rel="noopener noreferrer" title="GitHub" className="p-0.5 rounded-[10px] transition-transform hover:scale-105 block shrink-0"><span className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-[#111111]"><Github size={23} color="#ffffff" /></span></a><ThemeToggle />
               {isAdmin && (
                 <Link
                   to="/admin"
