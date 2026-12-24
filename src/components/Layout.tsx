@@ -237,9 +237,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <div className="flex items-center gap-2 mt-3">
                 {null}
                 {null}
-                <a href={SITE.socials.github} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg transition-opacity hover:opacity-70" style={{ color: 'var(--text-dim)' }} title="GitHub">
-                  <Github size={18} />
-                </a>
+                {null}
                 {null}
               </div>
             </div>
