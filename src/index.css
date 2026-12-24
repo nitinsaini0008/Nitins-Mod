@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;a[href="/cloud-storage"]:empty { display: none !important; }
+
+:root {
+  --bg: #030712;
+  --bg-2: #0a1122;
+  --surface: rgba(15, 23, 42, 0.6);
+  --surface-solid: #0f172a;
+  --border: rgba(99, 102, 241, 0.18);
+  --text: #e2e8f0;
+  --text-strong: #f8fafc;
+  --text-dim: #94a3b8;
+  --accent: #3b82f6;
+  --accent-2: #8b5cf6;
+  --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+html.light {
+  --bg: #f4f6fb;
+  --bg-2: #ffffff;
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-solid: #ffffff;
+  --border: rgba(59, 130, 246, 0.18);
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --text-dim: #64748b;
+  --accent: #2563eb;
+  --accent-2: #7c3aed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body antialiased;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(59, 130, 246, 0.12), transparent),
+    radial-gradient(ellipse 70% 45% at 85% 5%, rgba(139, 92, 246, 0.12), transparent);
+  background-attachment: fixed;
+}
+
+html.light body {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(59, 130, 246, 0.08), transparent),
+    radial-gradient(ellipse 70% 45% at 85% 5%, rgba(139, 92, 246, 0.07), transparent);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@layer components {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .card {
+    @apply rounded-2xl;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 12px 40px -8px rgba(59, 130, 246, 0.25);
+  }
+  .gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-display font-semibold text-sm text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: var(--gradient);
+    box-shadow: 0 4px 20px -4px rgba(59, 130, 246, 0.5);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 6px 28px -4px rgba(139, 92, 246, 0.6);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-display font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:opacity-50;
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 4px 16px -4px rgba(59, 130, 246, 0.3);
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+  }
+  .btn-danger:hover { background: rgba(239, 68, 68, 0.1); }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+  }
+  .input-field::placeholder { color: var(--text-dim); }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-medium;
+  }
+}
+
+/* Listing cover banner animations */
+@keyframes cover-drift {
+  0% { background-position: 0% 50%, 100% 50%, 0% 50%; }
+  50% { background-position: 100% 50%, 0% 50%, 100% 50%; }
+  100% { background-position: 0% 50%, 100% 50%, 0% 50%; }
+}
+@keyframes cover-glow {
+  0%, 100% { opacity: 0.35; transform: translateX(-8%) scale(1); }
+  50% { opacity: 0.7; transform: translateX(8%) scale(1.06); }
+}
+@keyframes cover-shine {
+  0% { transform: translateX(-120%) skewX(-12deg); }
+  55%, 100% { transform: translateX(240%) skewX(-12deg); }
+}
+@keyframes cover-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes cover-pulse {
+  0%, 100% { filter: drop-shadow(0 10px 32px rgba(59,130,246,0.45)); }
+  50% { filter: drop-shadow(0 14px 44px rgba(139,92,246,0.65)); }
+}
+.cover-drift { animation: cover-drift 14s ease-in-out infinite; background-size: 200% 200%, 200% 200%, 100% 100%; }
+.cover-glow { animation: cover-glow 7s ease-in-out infinite; }
+.cover-shine { animation: cover-shine 4.5s ease-in-out infinite; }
+.cover-float { animation: cover-float 5s ease-in-out infinite; }
+.cover-pulse { animation: cover-pulse 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cover-drift, .cover-glow, .cover-shine, .cover-float, .cover-pulse { animation: none; }
+}
+@keyframes cover-text-shine {
+  0% { background-position: 120% 0%; }
+  100% { background-position: -120% 0%; }
+}
+.cover-shine-text { animation: cover-text-shine 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cover-shine-text { animation: none; }
+}
+@keyframes cover-sparkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.1) rotate(20deg); }
+}
+.cover-sparkle { animation: cover-sparkle 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cover-sparkle { animation: none; }
+}
