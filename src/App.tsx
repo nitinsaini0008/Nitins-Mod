@@ -14,6 +14,7 @@ import { AboutPage } from '@/pages/AboutPage';
 import { AdminPage } from '@/pages/AdminPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { CloudStoragePage } from '@/pages/CloudStoragePage';
+import { PortalPage } from '@/pages/PortalPage';
 import { PrivacyPage, TermsPage, DisclaimerPage, CopyrightPage } from '@/pages/LegalPages';
 
 function App() {
@@ -23,7 +24,7 @@ function App() {
         <AuthProvider>
           <Layout>
             <Routes>
-              <Route index element={<HomePage />} /> <Route path="/" element={<HomePage />} />
+              <Route index element={<PortalPage />} />
               <Route path="/downloads" element={<DownloadsPage />} />
               <Route path="/category/:slug" element={<CategoryPage />} />
               <Route path="/apps/:slug" element={<AppDetailPage />} />

@@ -84,7 +84,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link to="/" className="flex items-center gap-2.5 shrink-0">
               <NLogo />
               <span className="font-display font-bold text-lg text-white hidden sm:block" style={{ color: 'var(--text-strong)' }}>
-                Nitin's <span className="gradient-text">Mod</span>
+                Tech With <span className="gradient-text">Nitin</span>
               </span>
             </Link>
 
@@ -213,7 +213,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <div className="flex items-center gap-2.5 mb-3">
                 <NLogo size={32} />
                 <span className="font-display font-bold text-white" style={{ color: 'var(--text-strong)' }}>
-                  Nitin's <span className="gradient-text">Mod</span>
+                  Tech With <span className="gradient-text">Nitin</span>
                 </span>
               </div>
               <p className="text-sm" style={{ color: 'var(--text-dim)' }}>
