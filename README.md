@@ -1,8 +1,8 @@
-# Nitin's Mod
+# Tech with Nitin
 
 Free apps, games, PC software and cybersecurity tools, curated by Nitin Kumar Saini, all in one place.
 
-🌐 Live website: https://nitinsmod.bolt.host
+🌐 Live website: https://techwithnitin.bolt.host
 
 ## Files on the site
 - **DilSe60** — your photo becomes "I love you" in 60 languages (live website)
